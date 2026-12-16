@@ -1,5 +1,7 @@
 # ScreenDiff Review
 
+[![CI](https://github.com/Humerez-Sebas/screendiff-review/actions/workflows/ci.yml/badge.svg)](https://github.com/Humerez-Sebas/screendiff-review/actions/workflows/ci.yml)
+
 A simplified, independent prototype inspired by my internship work. No proprietary code or data.
 
 I built it as part of my capstone for my internship as a frontend intern on the UX/UI team at
