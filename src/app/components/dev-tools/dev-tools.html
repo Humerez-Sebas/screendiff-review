@@ -1,0 +1,8 @@
+<details class="dev">
+  <summary class="dev__summary">Dev tools</summary>
+  <label class="dev__option">
+    <input type="checkbox" [checked]="failureArmed()" (change)="onToggle($event)" />
+    Simulate AI failure (the next recommendation call fails)
+  </label>
+  <p class="dev__hint">Or open the page with <code>?failAi=1</code>.</p>
+</details>

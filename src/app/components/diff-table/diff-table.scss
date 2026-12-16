@@ -1,0 +1,102 @@
+@use 'sass:map';
+@use '../../../styles/tokens' as t;
+
+:host {
+  display: block;
+}
+
+.card {
+  @include t.card;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 14px;
+}
+
+.empty {
+  margin: 0;
+  font-size: 13px;
+  color: t.$text-muted;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+
+  th,
+  td {
+    padding: 6px 12px;
+    text-align: left;
+    border-bottom: 1px solid t.$border;
+  }
+
+  thead th {
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: t.$text-muted;
+    background: #f9fafb;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: none;
+  }
+}
+
+.col-element {
+  width: 22%;
+}
+
+.col-status {
+  width: 16%;
+}
+
+.is-selected {
+  background: t.$selected-bg;
+
+  th {
+    box-shadow: inset 3px 0 0 t.$selected;
+  }
+
+  .row-button {
+    font-weight: 700;
+  }
+}
+
+.row-button {
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-weight: 500;
+  color: t.$link;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: none;
+
+  &:focus-visible {
+    outline: 3px solid t.$focus;
+    outline-offset: 2px;
+  }
+}
+
+.pill {
+  padding: 2px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  border-radius: 999px;
+
+  @each $status, $colors in t.$status-colors {
+    &[data-status='#{$status}'] {
+      background: map.get($colors, bg);
+    }
+  }
+}

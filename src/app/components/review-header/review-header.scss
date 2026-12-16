@@ -1,0 +1,86 @@
+@use '../../../styles/tokens' as t;
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.back {
+  align-self: flex-start;
+  font-size: 13px;
+  color: t.$link;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: t.$text-muted;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.version {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: t.$text;
+
+  select {
+    @include t.control;
+    padding: 0 10px;
+    background: t.$surface;
+    border: 1px solid t.$neutral-border;
+  }
+}
+
+.zen {
+  @include t.control;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: t.$link;
+  cursor: pointer;
+  background: t.$surface;
+  border: 1px solid t.$link;
+
+  &[aria-pressed='true'] {
+    color: #fff;
+    background: t.$link;
+  }
+}
+
+a:focus-visible,
+select:focus-visible,
+.zen:focus-visible {
+  outline: 3px solid t.$focus;
+  outline-offset: 2px;
+}

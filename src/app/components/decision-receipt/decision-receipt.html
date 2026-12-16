@@ -1,0 +1,20 @@
+<section class="receipt" role="status" aria-labelledby="receipt-title">
+  <h2 id="receipt-title" class="receipt__title">✓ Decision saved</h2>
+  <dl class="fields">
+    <dt>decision</dt>
+    <dd>{{ record().decision }}</dd>
+    <dt>aiRecommendation</dt>
+    <dd>{{ record().aiRecommendation }}</dd>
+    <dt>overridden</dt>
+    <dd>{{ record().overridden }}</dd>
+    <dt>reason</dt>
+    <dd>{{ record().reason || '—' }}</dd>
+    <dt>timestamp</dt>
+    <dd>{{ record().timestamp }}</dd>
+  </dl>
+  <p class="note">
+    Override reasons are stored next to the AI's recommendation. This feedback is what the team
+    would use to measure disagreements and improve the model.
+  </p>
+  <button type="button" class="again" (click)="restarted.emit()">Review again</button>
+</section>

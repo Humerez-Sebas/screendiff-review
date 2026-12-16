@@ -1,0 +1,118 @@
+@use '../../../styles/tokens' as t;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.choices__legend {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid t.$border;
+  border-radius: 8px;
+
+  &.is-checked {
+    background: t.$selected-bg;
+    border: 2px solid t.$selected;
+  }
+
+  &:focus-within {
+    outline: 3px solid t.$focus;
+    outline-offset: 2px;
+  }
+
+  input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+  }
+}
+
+.reason {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  textarea {
+    padding: 10px;
+    font: inherit;
+    font-size: 13px;
+    resize: vertical;
+    border: 1px solid t.$neutral-border;
+    border-radius: 8px;
+
+    &[aria-invalid='true'] {
+      border-color: t.$danger;
+    }
+
+    &:focus-visible {
+      outline: 3px solid t.$focus;
+      outline-offset: 1px;
+    }
+  }
+}
+
+.reason__label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.required,
+.reason__error {
+  color: t.$danger;
+}
+
+.reason__error {
+  font-size: 12px;
+}
+
+.confirm {
+  @include t.control;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  background: t.$selected-strong;
+  border: none;
+
+  &:disabled {
+    color: t.$text-muted;
+    cursor: not-allowed;
+    background: t.$border;
+  }
+
+  &:focus-visible {
+    outline: 3px solid t.$focus;
+    outline-offset: 2px;
+  }
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: t.$text-muted;
+}

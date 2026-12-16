@@ -1,0 +1,35 @@
+<header class="header">
+  <div class="titles">
+    <a href="#" class="back">← Review queue</a>
+    <h1 class="title">{{ heading() }}</h1>
+    <p class="subtitle">{{ subtitle() }}</p>
+  </div>
+  <div class="tools">
+    <label class="version">
+      <span>Compared version</span>
+      <select [value]="versionId()" (change)="onVersion($event)">
+        @for (version of versions(); track version.id) {
+          <option [value]="version.id" [selected]="version.id === versionId()">
+            {{ version.label }}
+          </option>
+        }
+      </select>
+    </label>
+    <button type="button" class="zen" [attr.aria-pressed]="zen()" (click)="zenToggled.emit()">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M3 12h3M18 12h3M12 3v3M12 18v3"></path>
+      </svg>
+      {{ zen() ? 'Zen mode: on' : 'Zen mode' }}
+    </button>
+    <app-status-legend />
+  </div>
+</header>

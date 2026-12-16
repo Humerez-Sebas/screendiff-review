@@ -1,0 +1,21 @@
+<section class="card" aria-labelledby="ai-title" aria-live="polite">
+  <h2 id="ai-title" class="card__eyebrow">AI recommendation</h2>
+  @if (recommendation(); as rec) {
+    <div class="verdict">
+      <span class="verdict__pill" [attr.data-decision]="rec.decision">
+        {{ rec.decision === 'approve' ? 'Approve' : 'Reject' }}
+      </span>
+      <span class="muted">{{ rec.confidence }} confidence</span>
+    </div>
+    <p class="summary">{{ rec.summary }}</p>
+  } @else if (state().status === 'error') {
+    <div class="error" role="alert">
+      <p class="error__text">
+        The AI recommendation could not be loaded. You can't decide on this screen yet.
+      </p>
+      <button type="button" class="retry" (click)="retried.emit()">Retry</button>
+    </div>
+  } @else {
+    <p class="muted"><span class="spinner" aria-hidden="true"></span>Loading recommendation…</p>
+  }
+</section>

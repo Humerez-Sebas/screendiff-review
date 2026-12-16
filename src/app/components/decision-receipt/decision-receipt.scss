@@ -1,0 +1,56 @@
+@use '../../../styles/tokens' as t;
+
+.receipt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+}
+
+.receipt__title {
+  margin: 0;
+  font-size: 15px;
+  color: t.$success-text;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 13px;
+
+  dt {
+    font-family: ui-monospace, monospace;
+    color: t.$text-muted;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: t.$text;
+}
+
+.again {
+  @include t.control;
+  font-weight: 600;
+  color: t.$link;
+  cursor: pointer;
+  background: t.$surface;
+  border: 1px solid t.$link;
+
+  &:focus-visible {
+    outline: 3px solid t.$focus;
+    outline-offset: 2px;
+  }
+}

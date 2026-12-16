@@ -1,0 +1,40 @@
+<section class="card" aria-labelledby="differences-title">
+  <h2 id="differences-title" class="card__title">Differences</h2>
+  @if (rows().length === 0) {
+    <p class="empty">No differences in this version.</p>
+  } @else {
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col" class="col-element">Element</th>
+          <th scope="col" class="col-status">Status</th>
+          <th scope="col">Baseline</th>
+          <th scope="col">Compared</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.pairId) {
+          <tr [class.is-selected]="row.pairId === selectedPairId()" [attr.data-row]="row.pairId">
+            <th scope="row">
+              <button
+                type="button"
+                class="row-button"
+                [attr.aria-pressed]="row.pairId === selectedPairId()"
+                (click)="rowSelected.emit(row.pairId)"
+              >
+                {{ row.label }}
+              </button>
+            </th>
+            <td>
+              <span class="pill" [attr.data-status]="row.status">
+                {{ meta[row.status].symbol }} {{ meta[row.status].label }}
+              </span>
+            </td>
+            <td>{{ row.baselineValue }}</td>
+            <td>{{ row.comparedValue }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

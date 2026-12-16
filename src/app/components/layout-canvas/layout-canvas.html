@@ -1,0 +1,77 @@
+<section class="card" [attr.aria-label]="heading()">
+  <header class="card__header">
+    <h2 class="card__title">{{ heading() }}</h2>
+    <span class="card__meta">{{ meta() }}</span>
+  </header>
+  <div
+    class="canvas"
+    [attr.data-variant]="variant()"
+    [attr.aria-busy]="loading()"
+    (click)="onBackgroundClick($event)"
+    (keydown.escape)="cleared.emit()"
+    tabindex="-1"
+  >
+    @if (loading()) {
+      <p class="canvas__loading">Loading comparison…</p>
+    }
+    @for (box of items(); track box.pairId; let index = $index) {
+      @if (!box.hidden) {
+        <button
+          type="button"
+          class="box"
+          [attr.data-status]="box.status"
+          [attr.data-pair]="box.pairId"
+          [class.is-selected]="box.pairId === selectedItemId()"
+          [attr.aria-pressed]="box.pairId === selectedItemId()"
+          [attr.aria-label]="describe(box)"
+          [style.left.%]="box.x"
+          [style.top.%]="box.y"
+          [style.width.%]="box.width"
+          [style.height.%]="box.height"
+          (click)="itemSelected.emit(index)"
+        >
+          @if (variant() !== 'minimap') {
+            <span class="box__label">{{ symbolOf(box) }} {{ box.label }}</span>
+          }
+          @if (variant() === 'zoomed') {
+            <span class="box__note">{{ box.note }}</span>
+          }
+        </button>
+      }
+    }
+    @for (ghost of ghosts(); track ghost.pairId) {
+      <button
+        type="button"
+        class="box box--ghost"
+        data-status="removed"
+        [attr.data-ghost]="ghost.pairId"
+        [class.is-selected]="ghost.pairId === selectedGhostId()"
+        [attr.aria-pressed]="ghost.pairId === selectedGhostId()"
+        [attr.aria-label]="describe(ghost)"
+        [style.left.%]="ghost.x"
+        [style.top.%]="ghost.y"
+        [style.width.%]="ghost.width"
+        [style.height.%]="ghost.height"
+        (click)="ghostSelected.emit(ghost.pairId)"
+      >
+        <span class="box__label">− {{ ghost.label }}</span>
+        @if (variant() === 'zoomed') {
+          <span class="box__note">{{ ghost.note }}</span>
+        }
+      </button>
+    }
+    @if (focusArea(); as area) {
+      <div
+        class="focus-area"
+        aria-hidden="true"
+        [style.left.%]="area.x"
+        [style.top.%]="area.y"
+        [style.width.%]="area.width"
+        [style.height.%]="area.height"
+      ></div>
+    }
+  </div>
+  @if (caption()) {
+    <p class="card__caption">{{ caption() }}</p>
+  }
+</section>

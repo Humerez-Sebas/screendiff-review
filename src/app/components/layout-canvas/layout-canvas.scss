@@ -1,0 +1,130 @@
+@use 'sass:map';
+@use '../../../styles/tokens' as t;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.card {
+  @include t.card;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.card__header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.card__meta,
+.card__caption {
+  color: t.$text-muted;
+}
+
+.card__caption {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.canvas {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: t.$canvas;
+  border: 1px solid t.$border;
+  border-radius: 8px;
+}
+
+.canvas__loading {
+  margin: 0;
+  padding: 12px;
+  font-size: 13px;
+  color: t.$text-muted;
+}
+
+.box {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 3px 6px;
+  overflow: hidden;
+  font: inherit;
+  text-align: left;
+  color: t.$text-strong;
+  cursor: pointer;
+  background: t.$neutral-bg;
+  border: 1px solid t.$neutral-border;
+  border-radius: 4px;
+
+  &:focus-visible {
+    outline: 3px solid t.$focus;
+    outline-offset: 2px;
+  }
+
+  &.is-selected {
+    outline: 3px solid t.$selected;
+    outline-offset: 2px;
+    z-index: 2;
+  }
+
+  @each $status, $colors in t.$status-colors {
+    &[data-status='#{$status}'] {
+      background: map.get($colors, bg);
+      border-color: map.get($colors, border);
+    }
+  }
+}
+
+.box--ghost {
+  border: 1.5px dashed t.$removed-border;
+  opacity: 0.85;
+}
+
+.box__label,
+.box__note {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.box__label {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.box__note {
+  font-size: 12px;
+  color: t.$text;
+}
+
+[data-variant='zoomed'] .box__label {
+  padding-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+[data-variant='minimap'] .box {
+  padding: 0;
+  border-radius: 3px;
+}
+
+.focus-area {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  background: rgb(37 99 235 / 8%);
+  border: 2px solid t.$selected-strong;
+  border-radius: 4px;
+}

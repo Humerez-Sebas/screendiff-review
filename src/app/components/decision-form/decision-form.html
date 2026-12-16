@@ -1,0 +1,55 @@
+<form class="form" (submit)="$event.preventDefault(); confirmed.emit()">
+  <fieldset class="choices" [disabled]="locked()">
+    <legend class="choices__legend">Your decision</legend>
+    <label class="choice" [class.is-checked]="decision() === 'approve'">
+      <input
+        type="radio"
+        name="decision"
+        value="approve"
+        [checked]="decision() === 'approve'"
+        (change)="decisionChange.emit('approve')"
+      />
+      Approve
+    </label>
+    <label class="choice" [class.is-checked]="decision() === 'reject'">
+      <input
+        type="radio"
+        name="decision"
+        value="reject"
+        [checked]="decision() === 'reject'"
+        (change)="decisionChange.emit('reject')"
+      />
+      Reject
+    </label>
+  </fieldset>
+
+  @if (reasonRequired()) {
+    <div class="reason">
+      <label for="override-reason" class="reason__label">
+        Why are you overriding the AI? <span class="required" aria-hidden="true">*</span>
+      </label>
+      <textarea
+        id="override-reason"
+        rows="3"
+        required
+        placeholder="e.g. The trust badges are required on checkout"
+        [value]="reason()"
+        [attr.aria-invalid]="reasonInvalid()"
+        aria-describedby="override-reason-error"
+        (input)="onReason($event)"
+      ></textarea>
+      @if (reasonInvalid()) {
+        <span id="override-reason-error" class="reason__error">
+          A reason of at least {{ minLength }} characters is required to confirm an override.
+        </span>
+      }
+    </div>
+  }
+
+  <button type="submit" class="confirm" [disabled]="!canConfirm()">
+    {{ submitting() ? 'Saving…' : 'Review & Confirm' }}
+  </button>
+  @if (locked()) {
+    <p class="hint">The decision unlocks when the AI recommendation is available.</p>
+  }
+</form>

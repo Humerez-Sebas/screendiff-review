@@ -1,0 +1,8 @@
+<ul class="legend" aria-label="Legend">
+  @for (status of statuses; track status) {
+    <li class="legend__item">
+      <span class="swatch" [attr.data-status]="status" aria-hidden="true"></span>
+      {{ meta[status].symbol }} {{ meta[status].label }}{{ status === 'removed' ? ' (ghost)' : '' }}
+    </li>
+  }
+</ul>

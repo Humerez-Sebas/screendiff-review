@@ -1,0 +1,29 @@
+@use '../../../styles/tokens' as t;
+
+.dev {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: t.$text;
+  background: t.$surface;
+  border: 1px dashed t.$neutral-border;
+  border-radius: 8px;
+}
+
+.dev__summary {
+  padding: 12px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dev__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.dev__hint {
+  margin: 0;
+  font-size: 12px;
+  color: t.$text-muted;
+}
