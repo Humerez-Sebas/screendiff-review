@@ -1,11 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ReviewPage } from './pages/review-page/review-page';
 
 @Component({
-  imports: [],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ReviewPage],
   selector: 'app-root',
-  styleUrl: './app.scss',
-  templateUrl: './app.html',
+  template: '<app-review-page />',
 })
-export class App {
-  protected readonly title = signal('screendiff-review');
-}
+export class App {}

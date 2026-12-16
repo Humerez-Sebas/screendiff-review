@@ -1,0 +1,104 @@
+<main class="page">
+  <app-review-header
+    [heading]="heading()"
+    [subtitle]="subtitle()"
+    [versions]="comparison.group.versions"
+    [versionId]="comparison.versionId()"
+    [zen]="comparison.zen()"
+    (versionChange)="changeVersion($event)"
+    (zenToggled)="comparison.toggleZen()"
+  />
+
+  <div class="layout">
+    <div class="workspace">
+      @if (comparison.failed()) {
+        <p class="alert" role="alert">
+          The comparison could not be loaded. Pick the version again.
+        </p>
+      }
+      <div class="canvases" [class.canvases--zen]="comparison.zen()">
+        @if (comparison.zen()) {
+          <app-layout-canvas
+            heading="Baseline · mini-map"
+            meta="v1"
+            variant="minimap"
+            caption="The blue zone is the area shown on the right."
+            [items]="comparison.baselineItems()"
+            [selectedItemId]="highlightedPairId()"
+            [focusArea]="comparison.zenView().area"
+            [loading]="comparison.loading()"
+            (itemSelected)="comparison.selectBaseline($event)"
+            (cleared)="comparison.clearSelection()"
+          />
+          <app-layout-canvas
+            heading="Compared · only differences"
+            variant="zoomed"
+            [meta]="zenMeta()"
+            [items]="comparison.zenView().items"
+            [ghosts]="comparison.zenView().ghosts"
+            [selectedItemId]="comparison.selection().pairId"
+            [selectedGhostId]="comparison.selection().ghostId"
+            [loading]="comparison.loading()"
+            (itemSelected)="comparison.selectCompared($event)"
+            (ghostSelected)="comparison.selectGhost($event)"
+            (cleared)="comparison.clearSelection()"
+          />
+        } @else {
+          <app-layout-canvas
+            heading="Baseline"
+            meta="v1 · reference"
+            [items]="comparison.baselineItems()"
+            [selectedItemId]="highlightedPairId()"
+            [loading]="comparison.loading()"
+            (itemSelected)="comparison.selectBaseline($event)"
+            (cleared)="comparison.clearSelection()"
+          />
+          <app-layout-canvas
+            heading="Compared"
+            [meta]="comparedMeta()"
+            [items]="comparison.comparedItems()"
+            [ghosts]="comparison.ghosts()"
+            [selectedItemId]="comparison.selection().pairId"
+            [selectedGhostId]="comparison.selection().ghostId"
+            [loading]="comparison.loading()"
+            (itemSelected)="comparison.selectCompared($event)"
+            (ghostSelected)="comparison.selectGhost($event)"
+            (cleared)="comparison.clearSelection()"
+          />
+        }
+      </div>
+      <app-diff-table
+        [rows]="comparison.rows()"
+        [selectedPairId]="highlightedPairId()"
+        (rowSelected)="comparison.selectRow($event)"
+      />
+    </div>
+
+    <aside class="panel" aria-label="Decision">
+      <app-recommendation-card
+        [state]="decision.recommendationState()"
+        (retried)="decision.retry()"
+      />
+      @if (decision.record(); as record) {
+        <app-decision-receipt [record]="record" (restarted)="decision.reset()" />
+      } @else {
+        <app-decision-form
+          [locked]="decision.locked()"
+          [decision]="decision.decision()"
+          [reason]="decision.reason()"
+          [reasonRequired]="decision.reasonRequired()"
+          [reasonInvalid]="decision.reasonInvalid()"
+          [canConfirm]="decision.canConfirm()"
+          [submitting]="decision.submitting()"
+          (decisionChange)="decision.setDecision($event)"
+          (reasonChange)="decision.setReason($event)"
+          (confirmed)="decision.confirm()"
+        />
+      }
+      <app-dev-tools
+        [failureArmed]="failureSwitch.armed()"
+        (failureToggled)="toggleFailure($event)"
+      />
+    </aside>
+  </div>
+</main>
