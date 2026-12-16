@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Format
+        run: npm run format:check
+      - name: Test with coverage
+        run: npm run test:ci
+      - name: Coverage summary
+        if: always()
+        run: |
+          if [ -f coverage/screendiff-review/coverage-summary.json ]; then
+            node -e "const s=require('./coverage/screendiff-review/coverage-summary.json').total;console.log('| Metric | % |\n|---|---|');for(const k of ['statements','branches','functions','lines'])console.log('| '+k+' | '+s[k].pct+' |')" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Build
+        run: npm run build
