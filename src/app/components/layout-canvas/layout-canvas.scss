@@ -109,6 +109,11 @@
   color: t.$text;
 }
 
+[data-variant='zoomed'] .box {
+  min-height: max-content;
+  padding-bottom: 4px;
+}
+
 [data-variant='zoomed'] .box__label {
   padding-top: 4px;
   font-size: 14px;
