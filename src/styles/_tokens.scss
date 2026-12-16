@@ -1,0 +1,51 @@
+$page: #f4f5f7;
+$surface: #fff;
+$canvas: #fafafa;
+$border: #e5e7eb;
+$text-strong: #111827;
+$text: #374151;
+$text-muted: #4b5563;
+$link: #1d4ed8;
+$focus: #1d4ed8;
+$selected: #2563eb;
+$selected-strong: #1d4ed8;
+$selected-bg: #eff6ff;
+$neutral-bg: #fff;
+$neutral-border: #9ca3af;
+$removed-border: #b91c1c;
+$danger: #b91c1c;
+$danger-bg: #fef2f2;
+$danger-text: #7f1d1d;
+$success-bg: #dcfce7;
+$success-text: #14532d;
+$status-colors: (
+  unchanged: (
+    bg: #e5e7eb,
+    border: #9ca3af,
+  ),
+  changed: (
+    bg: #fde68a,
+    border: #b45309,
+  ),
+  added: (
+    bg: #bbf7d0,
+    border: #15803d,
+  ),
+  removed: (
+    bg: #fecaca,
+    border: #b91c1c,
+  ),
+);
+
+@mixin card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 12px;
+}
+
+@mixin control {
+  min-height: 44px;
+  font: inherit;
+  font-size: 14px;
+  border-radius: 8px;
+}
