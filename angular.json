@@ -69,7 +69,18 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "coverageExclude": ["src/app/mocks/**"],
+            "coverageReporters": ["text", "text-summary", "lcov", "json-summary"],
+            "coverageThresholds": {
+              "branches": 95,
+              "functions": 90,
+              "lines": 95,
+              "statements": 95
+            },
+            "runnerArgs": ["--sequence.shuffle"]
+          }
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",
